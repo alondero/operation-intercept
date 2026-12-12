@@ -1,0 +1,193 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.Zone.Identifier
+
+# Build output
+build/
+build_win/
+build_test/
+build-cmake/
+build_msys64/
+build_msys64_ninja/
+build2/
+build6/
+pomme_build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.a
+*.so
+*.exe
+*.dll
+*.dylib
+bin/
+
+# Crash dumps
+bash.exe.stackdump
+
+# Project specific
+# Workspace-local Codex callbacks carry this machine's localhost service URL.
+.codex/
+.devin/
+# Everything under .claude/ is local EXCEPT project skills and the shared
+# hook config (settings.json); settings.local.json stays local.
+.claude/*
+!.claude/skills/
+!.claude/settings.json
+memory/          # Auto-memory system files (per-project, outside repo)
+extracted/
+resources/all_resources*
+resources/all_sounds*
+
+# Local Claude session config — kept locally, never pushed (per CLAUDE.md
+# guidance to use CLAUDE.local.md for project-local-only information).
+CLAUDE.local*
+
+# Editor backups
+*~
+*.swp
+*.swo
+
+# Scratch/temp analysis output files
+/180a.txt
+
+# Test output from verification tools
+test_output/
+
+# Runtime artifacts (screenshots and pixel-diff baselines are local state).
+# artifacts/asm_src_baseline.json IS committed -- it is the CI reference.
+artifacts/screenshots/
+artifacts/baselines.json
+# Authenticity-gate reports and native A5 dumps are reproducible local
+# evidence; keep the scripts/docs tracked and regenerate these on demand.
+artifacts/authenticity-gate*.json
+artifacts/end-to-end-gate*.json
+artifacts/a5_startup_native.bin
+# Generated static-translation inventory and denominator reports; regenerate
+# with scripts/translation_inventory.py and scripts/denominator_audit.py.
+artifacts/translation_inventory.json
+artifacts/denominator_audit.json
+# Local CODE 8 tick-oracle development, regression, and build logs.
+artifacts/22a2-*.log
+# One-off visual investigation comparisons (not release captures).
+artifacts/diagnostic_*.png
+# HUD pixel-audit scratch from s71 (artifacts/crop_*.png, artifacts/*_zoom.png,
+# sample/sampling .py scripts in artifacts/). Session-specific working files
+# for the next session's HUD fidelity work — see nextsessionprompt.md.
+artifacts/crop_*.png
+artifacts/*_zoom.png
+artifacts/sample_*.py
+artifacts/save_label_crops.py
+artifacts/verify_layout.py
+artifacts/compute_coords.py
+
+# 68k differential harness (tests/asm_diff.cpp): generated Musashi tables.
+# Build output (*.exe/*.o) is already covered above. The vendored Musashi
+# *source* IS committed; only the code-generator output is ignored.
+tests/vendor/musashi/m68kops.c
+tests/vendor/musashi/m68kops.h
+
+# Accidental 'X:' directory (colon as U+F03A) created when a POSIX-context
+# tool writes a Windows-style absolute path. Delete on sight.
+/X/
+
+# Regenerated deterministic replay packets, full traces, and evidence reports.
+artifacts/replay/
+
+# Local JT084 oracle evidence; regenerate via the documented diagnostics.
+artifacts/jt084-*.log
+artifacts/jt084-*.json
+
+# Local recovered display-flush command evidence.
+artifacts/0454-*.log
+artifacts/0454-*.json
+
+# Temporary startup-table mutation evidence; contract summary is in docs.
+artifacts/startup-tables-*.log
+
+# Local colour-port mutation evidence; durable contract lives in docs.
+artifacts/colour-port-*.log
+
+# Local authentic-entry guard mutation evidence.
+artifacts/jt046-guard-*.log
+
+
+# Local colour-startup comparison and session recovery artifacts.
+artifacts/startup-*.log
+artifacts/startup-comparison.json
+artifacts/startup-session-before/
+artifacts/startup_edit*.py
+
+# Regenerated raw-resource oracle banks and bounded startup reports.
+artifacts/startup-resource-*.bin
+artifacts/startup-resource-*.json
+
+# Regenerated bounded original PIC4/startup pixel evidence.
+artifacts/startup-blit-*.json
+
+artifacts/startup-palette-*.json
+artifacts/startup-live-*.json
+
+# Owned colour-port diagnostic evidence and local editing scripts
+artifacts/startup-sane*.json
+artifacts/startup-sane*.log
+artifacts/edit-sane-*.py
+artifacts/startup-port*.json
+artifacts/startup-port*.log
+artifacts/integrate-startup-ports.py
+
+# Local SANE slice EOL verification helper
+artifacts/audit-sane-*.py
+artifacts/close-sane-*.py
+artifacts/edit-window-*.py
+artifacts/update-window-counts.py
+artifacts/write-window-handoff.py
+artifacts/audit-window-*.py
+artifacts/close-window-*.py
+artifacts/startup-window*.json
+artifacts/startup-window*.log
+
+# Local indexed numeric-oracle lesson; durable contract lives in docs
+memory/feedback_numeric_oracle_state_and_result_guards.md
+
+memory/reference_window_system_boundary.md
+
+# Differential report of the machine-lifted code; regenerate with scripts/lift_diff.py
+artifacts/lift-diff-report.json
+
+# Generated artifacts are local-only unless already tracked. New durable
+# evidence should be deliberately force-added or moved out of artifacts/.
+artifacts/
+
+# Accidental Windows NUL redirection artifact.
+/nul
+
+# --- Original game data: generated locally from your own copy (README Step 1).
+# NEVER commit these: the original game is (c) its rights holder and is not
+# distributed with this project.
+Operation_Intercept.sit
+extracted/
+resources/code/*.bin
+resources/code/CODE_0_jumptable.json
+assets/mac/*.rsrc
+assets/mac/manifest.json
+assets/images/
+assets/audio/
+assets/data_resource_0.bin
+assets/zero_resource_0.bin
+disassembly/*.asm
+disassembly/annotated/
+disassembly/*.json
+disassembly/*.dot

@@ -1,0 +1,481 @@
+{
+  "version": 2,
+  "name": "projectile-tape-scancode-idle-move-fire-retire-spawn",
+  "scope": "spawn_pool_secondary_and_projectile_tick",
+  "oracle": {
+    "kind": "musashi_toolbox_harness",
+    "limits": [
+      "Synthetic A5/heap/PREF start; no original boot or mode transitions",
+      "GetKeys then quiet 0x1EF4, 0x22A2, 0x2076; no renderer or complete JT087",
+      "Supplied raw WORD tape; original Random seed/stream unverified",
+      "Quiet projectile animation counter and synthetic velocity tables only",
+      "Recorded draw intent; no pixels, delivered audio, persistence, or live input proof"
+    ]
+  },
+  "resource_fixtures": {
+    "resources/code/CODE_1.bin": "cf4b65db1294016253c29923fe517cc5fa6031eb9d21a0fdbbcf36098904b42c",
+    "resources/code/CODE_2.bin": "9e2816437af67491a678267c74d65d6bb8b6d229fadb2b40d51a99abddbd30e7",
+    "resources/code/CODE_4.bin": "1a303fb765a17b622dd7b03703dedaca9d9ef0293c4462e18c82523693da5f6f",
+    "resources/code/CODE_5.bin": "8784de9c99d1de0c1a34b81ce46d4a1a776b28fd8452b789c3e729feeac89251",
+    "resources/code/CODE_7.bin": "60f04ff16a092a93749a81b894d783dfc0fcfe8c96fd83f0f87887bc25e765fb",
+    "resources/code/CODE_8.bin": "3997781d6e58864e237770780033ae644c2635d15dc80c76dc303f73a412be7d",
+    "resources/code/CODE_0_jumptable.json": "56049d478fac0193d310714c89a1dfb285229313fb7d88a38660b6e2b8a4a030"
+  },
+  "fixture": {
+    "kind": "synthetic_secondary_tick",
+    "a5_seeds": [
+      {
+        "offset": -11416,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11412,
+        "width": 4,
+        "value": 15753728
+      },
+      {
+        "offset": -11776,
+        "width": 2,
+        "value": 0
+      },
+      {
+        "offset": -11772,
+        "width": 2,
+        "value": 640
+      },
+      {
+        "offset": -11774,
+        "width": 2,
+        "value": 480
+      },
+      {
+        "offset": -5468,
+        "width": 2,
+        "value": 0
+      },
+      {
+        "offset": -11648,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11646,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11578,
+        "width": 1,
+        "value": 1
+      },
+      {
+        "offset": -11622,
+        "width": 4,
+        "value": 90
+      },
+      {
+        "offset": -11618,
+        "width": 4,
+        "value": 90
+      },
+      {
+        "offset": -11642,
+        "width": 4,
+        "value": 100
+      },
+      {
+        "offset": -11638,
+        "width": 4,
+        "value": 100
+      },
+      {
+        "offset": -11634,
+        "width": 4,
+        "value": 2
+      },
+      {
+        "offset": -11590,
+        "width": 2,
+        "value": 40
+      },
+      {
+        "offset": -11574,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11572,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11566,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11536,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11324,
+        "width": 4,
+        "value": 100
+      },
+      {
+        "offset": -11320,
+        "width": 4,
+        "value": 200
+      },
+      {
+        "offset": -11292,
+        "width": 1,
+        "value": 1
+      },
+      {
+        "offset": -11291,
+        "width": 1,
+        "value": 1
+      },
+      {
+        "offset": -11288,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11284,
+        "width": 2,
+        "value": 89
+      },
+      {
+        "offset": -11272,
+        "width": 2,
+        "value": 20
+      },
+      {
+        "offset": -8862,
+        "width": 4,
+        "value": 15753728
+      },
+      {
+        "offset": -8902,
+        "width": 4,
+        "value": 15753984
+      },
+      {
+        "offset": -8898,
+        "width": 4,
+        "value": 15754240
+      }
+    ],
+    "preferences": {
+      "sound_effects": 0,
+      "bindings": {
+        "up": 126,
+        "down": 125,
+        "left": 123,
+        "right": 124,
+        "fire": 49,
+        "pause": 53
+      }
+    },
+    "sha256": {
+      "a5": "72d6c0511afb389b8a26275a02e735c87ffff9131005f66c5c57504e2631a767",
+      "heap": "4638b23888340b3fd585475f65afebb319cf108f9cce4aa332a6abda778a7c1b",
+      "preferences": "a611cfd2ec7a777c8ad407481c13ade1603b5b25b8a5da0647331e2a776c7eb4"
+    },
+    "heap_seeds": [
+      {
+        "offset": 25088,
+        "width": 2,
+        "value": 32767
+      },
+      {
+        "offset": 25344,
+        "width": 1,
+        "value": 1
+      }
+    ]
+  },
+  "rng": {
+    "kind": "tape",
+    "values": [
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      0,
+      65535,
+      65535
+    ],
+    "calls_per_step": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "toolbox": {
+    "text_width": 37
+  },
+  "virtual_tick_count": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "inputs": [
+    {
+      "at_step": 1,
+      "at_tick": 1001,
+      "kind": "key_down",
+      "keycode": 124
+    },
+    {
+      "at_step": 3,
+      "at_tick": 1003,
+      "kind": "key_up",
+      "keycode": 124
+    },
+    {
+      "at_step": 5,
+      "at_tick": 1005,
+      "kind": "key_down",
+      "keycode": 49
+    },
+    {
+      "at_step": 6,
+      "at_tick": 1006,
+      "kind": "key_up",
+      "keycode": 49
+    }
+  ],
+  "expected_mode_transitions": [],
+  "sound_events": [],
+  "framebuffer_checkpoints": [],
+  "persistence_mutations": [],
+  "state_fields": {
+    "mode": {
+      "offset": -11414,
+      "type": "u8"
+    },
+    "player.x": {
+      "offset": -11622,
+      "type": "s32"
+    },
+    "player.y": {
+      "offset": -11618,
+      "type": "s32"
+    },
+    "player.velocity_h": {
+      "offset": -11598,
+      "type": "s32"
+    },
+    "player.velocity_v": {
+      "offset": -11594,
+      "type": "s32"
+    },
+    "player.fuel": {
+      "offset": -11642,
+      "type": "u32"
+    },
+    "player.fire_counter": {
+      "offset": -11590,
+      "type": "u16"
+    },
+    "shot20.active": {
+      "offset": -8944,
+      "type": "u8"
+    },
+    "shot20.x": {
+      "offset": -8942,
+      "type": "s32"
+    },
+    "shot20.y": {
+      "offset": -8938,
+      "type": "s32"
+    },
+    "shot20.old_y": {
+      "offset": -8930,
+      "type": "s32"
+    },
+    "shot20.frame": {
+      "offset": -8910,
+      "type": "u16"
+    },
+    "projectile1.x": {
+      "offset": -11324,
+      "type": "s32"
+    },
+    "projectile1.old_x": {
+      "offset": -11316,
+      "type": "s32"
+    },
+    "projectile1.frame": {
+      "offset": -11272,
+      "type": "u16"
+    },
+    "projectile1.visible": {
+      "offset": -11270,
+      "type": "u8"
+    }
+  },
+  "expected": [
+    {
+      "step": 0,
+      "fields": {
+        "mode": 0,
+        "player.x": 90,
+        "player.y": 90,
+        "player.fire_counter": 41,
+        "shot20.active": 0,
+        "projectile1.x": 101,
+        "projectile1.old_x": 100,
+        "projectile1.frame": 21,
+        "projectile1.visible": 1
+      }
+    },
+    {
+      "step": 1,
+      "fields": {
+        "player.x": 94,
+        "player.velocity_h": 4,
+        "player.fuel": 99
+      }
+    },
+    {
+      "step": 2,
+      "fields": {
+        "player.x": 98,
+        "player.fuel": 99
+      }
+    },
+    {
+      "step": 3,
+      "fields": {
+        "player.x": 98,
+        "player.velocity_h": 0
+      }
+    },
+    {
+      "step": 5,
+      "fields": {
+        "player.x": 98,
+        "player.fire_counter": 0,
+        "shot20.active": 1,
+        "shot20.x": 116,
+        "shot20.y": 100
+      }
+    },
+    {
+      "step": 6,
+      "fields": {
+        "player.fire_counter": 1,
+        "shot20.y": 92,
+        "shot20.old_y": 100,
+        "shot20.frame": 1,
+        "shot20.active": 1
+      }
+    },
+    {
+      "step": 12,
+      "fields": {
+        "player.x": 98,
+        "player.y": 90,
+        "player.fire_counter": 7,
+        "shot20.active": 1,
+        "shot20.y": 44
+      }
+    },
+    {
+      "step": 15,
+      "fields": {
+        "shot20.y": 20,
+        "shot20.active": 1
+      }
+    },
+    {
+      "step": 16,
+      "fields": {
+        "shot20.y": 12,
+        "shot20.old_y": 20,
+        "shot20.frame": 11,
+        "shot20.active": 0
+      }
+    },
+    {
+      "step": 18,
+      "fields": {
+        "shot20.active": 1,
+        "shot20.x": 131,
+        "shot20.y": 216,
+        "projectile1.x": 119,
+        "projectile1.frame": 0,
+        "shot20.frame": 11
+      }
+    },
+    {
+      "step": 20,
+      "fields": {
+        "shot20.active": 1,
+        "shot20.x": 131,
+        "shot20.y": 232,
+        "shot20.frame": 13,
+        "projectile1.x": 121,
+        "projectile1.frame": 2
+      }
+    }
+  ],
+  "profile": "macintosh_4bit_colour",
+  "keyboard_capture": "sdl_scancode_fixture"
+}

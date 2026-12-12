@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "reference_kind": "machine-lifted-current-regression",
+  "authenticity_eligible": false,
+  "status": "accepted current-output regression references; not authoritative original-game references",
+  "scenes": {
+    "title": {
+      "file": "title.png",
+      "sha256": "e9e839ef80098f02c87bc7069ea994acd592fc21eb26bf9f938b3f42b9e29ec3",
+      "pixel_sha256": "58fa8b5c2dd790612efb789e48ca9ba8d82bd2d531e16ed9e2304477882915a2",
+      "limit": 1000000,
+      "input_sha256": null,
+      "memory_patches": [],
+      "visual_note": "opening title/menu artwork before input"
+    },
+    "menu": {
+      "file": "menu.png",
+      "sha256": "3515c287fb65057ee47e7ac3577367845250d5885a63266a476c276c55ee5d56",
+      "pixel_sha256": "8db8690a5d7fd4360c8e3735ec6b8a14f750296863ae2aaff9218404d2b28e59",
+      "limit": 5000000,
+      "input_sha256": "f7ae2fddd5c2e62817292242c896b2a9bfcd19863cdcefceae089a40bc22a5b4",
+      "memory_patches": [],
+      "visual_note": "menu after Escape returns from gameplay"
+    },
+    "shipselection": {
+      "file": "shipselection.png",
+      "sha256": "d090fc8631f82366a2d1d27bb008e1a55d32be92614adfdb006fc790f9a045e2",
+      "pixel_sha256": "0796d4df2f2778f6ce074b634bf0ba5fa62c668fc1adb84914ff8226de233a01",
+      "limit": 2500000,
+      "input_sha256": "355df37c3c4b065a0fcf5e13262d4ec78c740cb2b91a47392d71a194923b4c12",
+      "memory_patches": [],
+      "visual_note": "ship-selection screen after the first Return"
+    },
+    "gameplay": {
+      "file": "gameplay.png",
+      "sha256": "692e3328b5235a882f5888eae4f57208eed7674e730a3016d9f299c074db6680",
+      "pixel_sha256": "156b5687f99549f6e8d567ae222343876e87095545924598f23e1b89cac41618",
+      "limit": 4000000,
+      "input_sha256": "d719ffa4ecc61d704557983cc941487cf8a24ccf678a7a678d451b051e5144ed",
+      "memory_patches": [],
+      "visual_note": "active gameplay after moving right and firing once"
+    },
+    "pause": {
+      "file": "pause.png",
+      "sha256": "c77d4b1b4902e6eb1ebb542f0e4fe05379d33cda55cfbfd1c9cd73d0ccbdb28c",
+      "pixel_sha256": "486d7942fc1790c139af6d55dfab2e3a788bf110f18dc09115ddaab889457232",
+      "limit": 5000000,
+      "input_sha256": "9cbce1692270dc519ed44f58b2005b0473a6734ba2288908c85cc15e4f7de1bf",
+      "memory_patches": [],
+      "visual_note": "modal pause panel; Return is intentionally not pressed"
+    },
+    "dialog": {
+      "file": "dialog.png",
+      "sha256": "74fbf9695d097e738c5ee68d0673a7c2da10657c4d80345e73b76cc9daf232b1",
+      "pixel_sha256": "931682bf6fe0b20860028ddcb30e602c2130875ef2e26f8c536554e8ce5de201",
+      "limit": 50000000,
+      "input_sha256": "894bc1fac64da8a49beb0b97a9739afc7b58330be5b375f53ec93f1de8c966a4",
+      "memory_patches": [
+        "a5280,2,1,6000000",
+        "a5292,4,1770,6000000"
+      ],
+      "visual_note": "high-score name-entry dialog left open"
+    },
+    "gameover": {
+      "file": "gameover.png",
+      "sha256": "eb6e8980677229d363c6d484da99a2383ec01dce2d9e5c926dd0f22b2ed02ee7",
+      "pixel_sha256": "5e414ad0dc283447d239d62eed03afaa9889b8d11506df903841b8be408f443b",
+      "limit": 50000000,
+      "input_sha256": "894bc1fac64da8a49beb0b97a9739afc7b58330be5b375f53ec93f1de8c966a4",
+      "memory_patches": [
+        "a5280,2,1,6000000"
+      ],
+      "visual_note": "terminal post-final-life menu return; the original game has no separate Game Over visual"
+    },
+    "highscores": {
+      "file": "highscores.png",
+      "sha256": "8ae9b836a48b1355db8c0e5a22084c60d1961b0370276577f3ad39278cd750f9",
+      "pixel_sha256": "4cf77b9d7297dd4cbc4cea927cea4b357270ffbcba6257fd17708d4fb60adf5e",
+      "limit": 450000,
+      "input_sha256": "9dffa14ebcf60d8c6f14806a01c391125f30c5688bd7a847ad9198f5f4eeacdb",
+      "memory_patches": [],
+      "visual_note": "high-score screen after mouse selection of overview, settings, key definitions, and high-score toolbar topics"
+    }
+  }
+}

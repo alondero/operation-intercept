@@ -1,0 +1,127 @@
+"""Extract JT082's straight-line table writes into static native initializer data.
+
+No original opcodes execute in the native port. Unknown instruction shapes,
+call targets, or writes reject generation; all consumed bytes must match CODE 7.
+"""
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def number(text):
+    return int(text.replace("$", "0x"), 0)
+
+
+def generate():
+    instructions = [row for row in json.loads((ROOT / "disassembly/instructions.json").read_text())
+                    if row["segment"] == 7 and 0x11C <= row["offset"] < 0xB3E]
+    code = (ROOT / "resources/code/CODE_7.bin").read_bytes()[4:]  # segment header
+    cursor = 0x11C
+    records, writes = [], []
+    pointer, d0 = None, None
+    pending = None
+    for row in instructions:
+        pc, op, args = row["offset"], row["mnemonic"], row["op_str"]
+        blob = bytes.fromhex(row["bytes"])
+        if pc != cursor or code[pc:pc + len(blob)] != blob:
+            raise ValueError(f"Original byte/provenance mismatch at {pc:04X}")
+        cursor += len(blob)
+        if op in ("link.w", "unlk", "rts") or (op == "move.l" and args in ("d7, -(a7)", "-$20(a6), d7")):
+            continue
+        if op == "moveq":
+            immediate, reg = args.split(", ")
+            value = number(immediate[1:])
+            value = value - 256 if value >= 128 else value
+            if reg != "d0": raise ValueError(args)
+            d0 = str(value)
+            continue
+        if op == "movea.l":
+            match = re.fullmatch(r"(-?\$[0-9a-f]+)\(a5\), a0", args)
+            if not match: raise ValueError(args)
+            pointer = number(match[1])
+            continue
+        if op == "jsr":
+            if args != "$1c(pc)" or pending is None: raise ValueError(args)
+            index, count, start = pending
+            records.append((index, count, start))
+            pending = None
+            continue
+        if op == "move.w" and args.endswith(", d7") or op in ("sub.w", "ext.l") and args.endswith("d7"):
+            # D7 geometry calculations have no observable uses before restore.
+            continue
+        if op == "move.w" and args.endswith("(a6)"):
+            # Original local geometry WORDs are never subsequently read.
+            continue
+        if op == "move.w" and args.endswith(", (a7)") or op == "move.w" and args.endswith(", -(a7)"):
+            if number(args.split(", ")[0][1:]) != pending[0]: raise ValueError(args)
+            continue
+        if op == "move.w" and args.endswith(", d0"):
+            match = re.fullmatch(r"(-?\$[0-9a-f]+)\(a5\), d0", args)
+            if not match: raise ValueError(args)
+            d0 = f"(int16_t)g_a5.read16({number(match[1])})"
+            continue
+        if op in ("add.w", "addi.w"):
+            source, reg = args.split(", ")
+            if reg != "d0" or d0 is None: raise ValueError(args)
+            if source.startswith("#"):
+                value = str(number(source[1:]))
+            else:
+                match = re.fullmatch(r"(-?\$[0-9a-f]+)\(a5\)", source)
+                if not match: raise ValueError(args)
+                value = f"g_a5.read16({number(match[1])})"
+            d0 = f"(int16_t)({d0} + {value})"
+            continue
+        if op == "ext.l" and args == "d0":
+            d0 = f"(int16_t)({d0})"
+            continue
+        if op == "divs.w" and args == "#$2, d0":
+            d0 = f"({d0} / 2)"
+            continue
+        if op in ("move.b", "move.w", "clr.b", "clr.w"):
+            width = 1 if op.endswith(".b") else 2
+            source, destination = ("#$0", args) if op.startswith("clr") else args.split(", ")
+            direct = re.fullmatch(r"(-?\$[0-9a-f]+)\(a5\)", destination)
+            if direct:
+                offset = number(direct[1])
+                index, remainder = divmod(offset + 0x22C8, 0x2E)
+                if width != 1 or remainder or not source.startswith("#") or pending: raise ValueError(args)
+                pending = (index, number(source[1:]), len(writes))
+                continue
+            indirect = re.fullmatch(r"\$([0-9a-f]+)\(a0\)", destination)
+            if not indirect or not records: raise ValueError(args)
+            index = records[-1][0]
+            if pointer not in range(-0x22C8 + index * 0x2E + 2, -0x22C8 + (index + 1) * 0x2E, 4):
+                raise ValueError(f"Pointer outside current record at {pc:04X}")
+            value = str(number(source[1:])) if source.startswith("#") else d0 if source == "d0" else None
+            if value is None: raise ValueError(args)
+            writes.append((pointer, int(indirect[1], 16), width, value, pc))
+            continue
+        raise ValueError(f"Unsupported instruction {pc:04X}: {op} {args}")
+    if cursor != 0xB3E or len(records) != 16 or pending:
+        raise ValueError("Incomplete original initializer")
+    output = ["// Generated by scripts/generate_projectile_tables.py from checked CODE 7 bytes.",
+              "// ASM-SRC: CODE_7.asm:0x011C-0x0B3E -- native data; no runtime opcode execution.",
+              "struct TableWrite { int16_t pointer; uint16_t offset; uint8_t width; uint16_t value; };",
+              "const TableWrite writes[] = {"]
+    for pointer, offset, width, value, pc in writes:
+        output.append(f"    {{{pointer}, {offset}, {width}, (uint16_t)({value})}}, // 0x{pc:04X}")
+    output += ["};", "struct TableRecord { uint8_t type, count; uint16_t first, end; };", "constexpr TableRecord records[] = {"]
+    for i, (index, count, start) in enumerate(records):
+        end = records[i + 1][2] if i + 1 < len(records) else len(writes)
+        output.append(f"    {{{index}, {count}, {start}, {end}}},")
+    output += ["};", "for(const auto& record : records) {",
+               "    g_a5.write8(-0x22C8 + record.type * 0x2E, record.count);",
+               "    func_seg7_0x001C(record.type);",
+               "    for(unsigned i=record.first; i<record.end; i++) {",
+               "        const auto& write=writes[i];",
+               "        const uint32_t address=g_a5.read32(write.pointer)+write.offset;",
+               "        if(write.width==1) g_a5.write8_abs(address,(uint8_t)write.value);",
+               "        else { g_a5.write8_abs(address,write.value>>8); g_a5.write8_abs(address+1,(uint8_t)write.value); }",
+               "    }", "}", ""]
+    return "\n".join(output)
+
+
+if __name__ == "__main__":
+    (ROOT / "src/projectile_tables.inc").write_text(generate(), encoding="utf-8")

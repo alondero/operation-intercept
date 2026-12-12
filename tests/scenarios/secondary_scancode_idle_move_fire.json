@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "name": "secondary-scancode-idle-move-fire-idle",
+  "scope": "secondary_tick",
+  "oracle": {
+    "kind": "musashi_toolbox_harness",
+    "limits": [
+      "Synthetic initial A5/heap/PREF; no original boot or mode transitions",
+      "Fixed TextWidth and recorded draw intent; no pixels/font metric proof",
+      "No projectile-update dispatcher, async sound delivery, or persistence",
+      "Empty RNG tape only; unmodeled traps reject replay",
+      "SDL scancode-state fixture; no host event delivery or keyboard-layout proof"
+    ]
+  },
+  "resource_fixtures": {
+    "resources/code/CODE_1.bin": "cf4b65db1294016253c29923fe517cc5fa6031eb9d21a0fdbbcf36098904b42c",
+    "resources/code/CODE_2.bin": "9e2816437af67491a678267c74d65d6bb8b6d229fadb2b40d51a99abddbd30e7",
+    "resources/code/CODE_4.bin": "1a303fb765a17b622dd7b03703dedaca9d9ef0293c4462e18c82523693da5f6f",
+    "resources/code/CODE_5.bin": "8784de9c99d1de0c1a34b81ce46d4a1a776b28fd8452b789c3e729feeac89251",
+    "resources/code/CODE_7.bin": "60f04ff16a092a93749a81b894d783dfc0fcfe8c96fd83f0f87887bc25e765fb",
+    "resources/code/CODE_8.bin": "3997781d6e58864e237770780033ae644c2635d15dc80c76dc303f73a412be7d",
+    "resources/code/CODE_0_jumptable.json": "56049d478fac0193d310714c89a1dfb285229313fb7d88a38660b6e2b8a4a030"
+  },
+  "fixture": {
+    "kind": "synthetic_secondary_tick",
+    "a5_seeds": [
+      {
+        "offset": -11416,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11412,
+        "width": 4,
+        "value": 15753728
+      },
+      {
+        "offset": -11776,
+        "width": 2,
+        "value": 0
+      },
+      {
+        "offset": -11772,
+        "width": 2,
+        "value": 640
+      },
+      {
+        "offset": -11774,
+        "width": 2,
+        "value": 480
+      },
+      {
+        "offset": -5468,
+        "width": 2,
+        "value": 0
+      },
+      {
+        "offset": -11648,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11646,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11578,
+        "width": 1,
+        "value": 1
+      },
+      {
+        "offset": -11622,
+        "width": 4,
+        "value": 90
+      },
+      {
+        "offset": -11618,
+        "width": 4,
+        "value": 90
+      },
+      {
+        "offset": -11642,
+        "width": 4,
+        "value": 100
+      },
+      {
+        "offset": -11638,
+        "width": 4,
+        "value": 100
+      },
+      {
+        "offset": -11634,
+        "width": 4,
+        "value": 2
+      },
+      {
+        "offset": -11590,
+        "width": 2,
+        "value": 40
+      },
+      {
+        "offset": -11574,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11572,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11566,
+        "width": 2,
+        "value": 1
+      },
+      {
+        "offset": -11536,
+        "width": 2,
+        "value": 1
+      }
+    ],
+    "preferences": {
+      "sound_effects": 0,
+      "bindings": {
+        "up": 126,
+        "down": 125,
+        "left": 123,
+        "right": 124,
+        "fire": 49,
+        "pause": 53
+      }
+    },
+    "sha256": {
+      "a5": "9142b92a4cdb8b405a76279a92ae50e80c333c72b735c0c3df80c117b560f1e2",
+      "heap": "8b9fcffcd4a9da96d538d7dd620114bfea6bf04f1f3216fbc6ba4ece7614dd2a",
+      "preferences": "a611cfd2ec7a777c8ad407481c13ade1603b5b25b8a5da0647331e2a776c7eb4"
+    }
+  },
+  "rng": {
+    "kind": "tape",
+    "values": []
+  },
+  "toolbox": {
+    "text_width": 37
+  },
+  "virtual_tick_count": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012
+  ],
+  "inputs": [
+    {
+      "at_step": 1,
+      "at_tick": 1001,
+      "kind": "key_down",
+      "keycode": 124
+    },
+    {
+      "at_step": 3,
+      "at_tick": 1003,
+      "kind": "key_up",
+      "keycode": 124
+    },
+    {
+      "at_step": 5,
+      "at_tick": 1005,
+      "kind": "key_down",
+      "keycode": 49
+    },
+    {
+      "at_step": 6,
+      "at_tick": 1006,
+      "kind": "key_up",
+      "keycode": 49
+    }
+  ],
+  "expected_mode_transitions": [],
+  "sound_events": [],
+  "framebuffer_checkpoints": [],
+  "persistence_mutations": [],
+  "state_fields": {
+    "mode": {
+      "offset": -11414,
+      "type": "u8"
+    },
+    "player.x": {
+      "offset": -11622,
+      "type": "s32"
+    },
+    "player.y": {
+      "offset": -11618,
+      "type": "s32"
+    },
+    "player.velocity_h": {
+      "offset": -11598,
+      "type": "s32"
+    },
+    "player.velocity_v": {
+      "offset": -11594,
+      "type": "s32"
+    },
+    "player.fuel": {
+      "offset": -11642,
+      "type": "u32"
+    },
+    "player.fire_counter": {
+      "offset": -11590,
+      "type": "u16"
+    },
+    "shot20.active": {
+      "offset": -8944,
+      "type": "u8"
+    },
+    "shot20.x": {
+      "offset": -8942,
+      "type": "s32"
+    },
+    "shot20.y": {
+      "offset": -8938,
+      "type": "s32"
+    }
+  },
+  "expected": [
+    {
+      "step": 0,
+      "fields": {
+        "mode": 0,
+        "player.x": 90,
+        "player.y": 90,
+        "player.fire_counter": 41,
+        "shot20.active": 0
+      }
+    },
+    {
+      "step": 1,
+      "fields": {
+        "player.x": 94,
+        "player.velocity_h": 4,
+        "player.fuel": 99
+      }
+    },
+    {
+      "step": 2,
+      "fields": {
+        "player.x": 98,
+        "player.fuel": 99
+      }
+    },
+    {
+      "step": 3,
+      "fields": {
+        "player.x": 98,
+        "player.velocity_h": 0
+      }
+    },
+    {
+      "step": 5,
+      "fields": {
+        "player.x": 98,
+        "player.fire_counter": 0,
+        "shot20.active": 1,
+        "shot20.x": 116,
+        "shot20.y": 100
+      }
+    },
+    {
+      "step": 6,
+      "fields": {
+        "player.fire_counter": 1
+      }
+    },
+    {
+      "step": 12,
+      "fields": {
+        "player.x": 98,
+        "player.y": 90,
+        "player.fire_counter": 7,
+        "shot20.active": 1
+      }
+    }
+  ],
+  "profile": "macintosh_4bit_colour",
+  "keyboard_capture": "sdl_scancode_fixture"
+}
