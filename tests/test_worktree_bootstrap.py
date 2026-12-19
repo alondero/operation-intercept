@@ -106,3 +106,77 @@ def test_sync_generated_game_data_copies_missing_without_overwriting(tmp_path):
     assert "assets/mac/Operation Intercept.rsrc" in copied
     assert "disassembly/instructions.json" in copied
     assert not (worktree_root / "disassembly/unrelated.txt").exists()
+
+
+def _init_git_repo_with_worktree(tmp_path: Path) -> tuple[Path, Path]:
+    main_root = tmp_path / "main"
+    worktree_root = tmp_path / "linked"
+    main_root.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=main_root, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=main_root, check=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=main_root, check=True)
+    (main_root / "README.md").write_text("hello\n")
+    subprocess.run(["git", "add", "README.md"], cwd=main_root, check=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=main_root, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "worktree", "add", "--detach", str(worktree_root)],
+        cwd=main_root,
+        check=True,
+        capture_output=True,
+    )
+    return main_root, worktree_root
+
+
+def test_primary_checkout_root_and_auto_discovery(tmp_path):
+    """Auto-discovery resolves linked worktrees and ignores primary/non-git dirs."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from setup_worktree import primary_checkout_root, same_path, sync_generated_game_data  # noqa: PLC0415
+
+    non_git = tmp_path / "plain"
+    non_git.mkdir()
+    assert primary_checkout_root(non_git) is None
+
+    main_root, worktree_root = _init_git_repo_with_worktree(tmp_path)
+    assert primary_checkout_root(main_root) is None
+    discovered = primary_checkout_root(worktree_root)
+    assert discovered is not None
+    assert same_path(discovered, main_root.resolve())
+
+    (main_root / "resources/code").mkdir(parents=True)
+    (main_root / "resources/code/CODE_0.bin").write_bytes(b"code0")
+    copied = sync_generated_game_data(worktree_root, quiet=True)
+    assert copied == ["resources/code/CODE_0.bin"]
+    assert (worktree_root / "resources/code/CODE_0.bin").read_bytes() == b"code0"
+
+
+def test_primary_checkout_root_returns_none_when_git_unavailable(tmp_path, monkeypatch):
+    """Missing/unrunnable git degrades gracefully to a no-op."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import setup_worktree  # noqa: PLC0415
+
+    fake_wt = tmp_path / "wt"
+    fake_wt.mkdir()
+    (fake_wt / ".git").write_text("gitdir: ../main/.git/worktrees/wt\n")
+
+    def raise_oserror(*args, **kwargs):
+        raise OSError("git not found")
+
+    monkeypatch.setattr(setup_worktree.subprocess, "run", raise_oserror)
+    assert setup_worktree.primary_checkout_root(fake_wt) is None
+
+
+def test_prepare_check_only_does_not_copy_generated_data(tmp_path, monkeypatch):
+    """--check mode must not mutate a linked worktree by copying generated data."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import setup_worktree  # noqa: PLC0415
+
+    main_root, worktree_root = _init_git_repo_with_worktree(tmp_path)
+    (worktree_root / "Pomme/src").mkdir(parents=True)
+    (worktree_root / "Pomme/CMakeLists.txt").write_text("")
+    (main_root / "resources/code").mkdir(parents=True)
+    (main_root / "resources/code/CODE_0.bin").write_bytes(b"code0")
+
+    monkeypatch.setattr(setup_worktree, "ROOT", worktree_root)
+    setup_worktree.prepare(legacy=False, production=False, check_only=True, quiet=True)
+
+    assert not (worktree_root / "resources/code/CODE_0.bin").exists()

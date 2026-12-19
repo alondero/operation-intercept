@@ -11,7 +11,9 @@ run:
   from the root CMakeLists.txt.
 
 Pomme is vendored as ordinary source, so no submodule or network access is
-needed. Generated Musashi opcode outputs are recreated when missing.
+needed. Generated Musashi opcode outputs are recreated when missing. In linked
+git worktrees, missing gitignored generated game data (``resources/code``,
+``assets/mac``, ``disassembly``) is copied from the main checkout when present.
 
     python scripts/setup_worktree.py           # configure anything missing
     python scripts/setup_worktree.py --check   # report only; do not mutate
@@ -203,26 +205,25 @@ def primary_checkout_root(root: Path = ROOT) -> Path | None:
     git_entry = root / ".git"
     if not git_entry.is_file():
         return None
-    result = subprocess.run(
-        ["git", "rev-parse", "--git-common-dir"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--git-common-dir"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return None
     if result.returncode != 0:
         return None
     raw = result.stdout.strip()
     if not raw:
         return None
-    common_dir = Path(raw)
-    if not common_dir.is_absolute():
-        common_dir = (root / common_dir).resolve()
-    else:
-        common_dir = common_dir.resolve()
+    common_dir = (root / raw).resolve()
     if common_dir.name != ".git":
         return None
     main_root = common_dir.parent
-    if same_path(main_root, root) or not main_root.is_dir():
+    if same_path(main_root, root.resolve()) or not main_root.is_dir():
         return None
     return main_root
 
