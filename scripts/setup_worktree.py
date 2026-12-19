@@ -11,7 +11,9 @@ run:
   from the root CMakeLists.txt.
 
 Pomme is vendored as ordinary source, so no submodule or network access is
-needed. Generated Musashi opcode outputs are recreated when missing.
+needed. Generated Musashi opcode outputs are recreated when missing. In linked
+git worktrees, missing gitignored generated game data (``resources/code``,
+``assets/mac``, ``disassembly``) is copied from the main checkout when present.
 
     python scripts/setup_worktree.py           # configure anything missing
     python scripts/setup_worktree.py --check   # report only; do not mutate
@@ -22,6 +24,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +33,12 @@ from musashi_generator import ensure_generated
 
 ROOT = Path(__file__).resolve().parents[1]
 MINGW_BIN = Path(os.environ.get("MINGW_BIN", r"C:\msys64\mingw64\bin"))
+
+GENERATED_DATA_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("resources/code", ("CODE_*.bin", "CODE_0_jumptable.json")),
+    ("assets/mac", ("*.rsrc", "manifest.json")),
+    ("disassembly", ("*.json", "*.asm", "*.dot")),
+)
 
 
 class BootstrapError(RuntimeError):
@@ -191,9 +200,74 @@ def require_vendored_pomme() -> None:
         )
 
 
+def primary_checkout_root(root: Path = ROOT) -> Path | None:
+    """Return the main checkout root when *root* is a linked git worktree."""
+    git_entry = root / ".git"
+    if not git_entry.is_file():
+        return None
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--git-common-dir"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return None
+    if result.returncode != 0:
+        return None
+    raw = result.stdout.strip()
+    if not raw:
+        return None
+    common_dir = (root / raw).resolve()
+    if common_dir.name != ".git":
+        return None
+    main_root = common_dir.parent
+    if same_path(main_root, root.resolve()) or not main_root.is_dir():
+        return None
+    return main_root
+
+
+def sync_generated_game_data(target_root: Path = ROOT, source_root: Path | None = None,
+                             quiet: bool = False) -> list[str]:
+    """Copy missing gitignored game data from the main checkout into a worktree.
+
+    Never overwrites existing files and silently does nothing when the main
+    checkout does not contain generated data (e.g. a fresh public clone).
+    """
+    if source_root is None:
+        source_root = primary_checkout_root(target_root)
+    if source_root is None:
+        return []
+
+    copied: list[str] = []
+    for rel_dir, patterns in GENERATED_DATA_PATTERNS:
+        src_dir = source_root / rel_dir
+        if not src_dir.is_dir():
+            continue
+        dst_dir = target_root / rel_dir
+        for pattern in patterns:
+            for src_file in sorted(src_dir.glob(pattern)):
+                if not src_file.is_file():
+                    continue
+                dst_file = dst_dir / src_file.name
+                if dst_file.exists():
+                    continue
+                dst_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+                copied.append(f"{rel_dir}/{src_file.name}")
+
+    if copied and not quiet:
+        print(f"setup: copied {len(copied)} generated game data file(s) from {source_root}")
+    return copied
+
+
 def prepare(legacy: bool, production: bool, check_only: bool, quiet: bool = False) -> bool:
     require_vendored_pomme()
     ok = True
+
+    if not check_only:
+        sync_generated_game_data(ROOT, quiet=quiet)
 
     if check_only:
         musashi_header = ROOT / "tests/vendor/musashi/m68kops.h"
