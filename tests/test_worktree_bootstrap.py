@@ -76,3 +76,33 @@ def test_cmake_candidates_prefer_native_windows_cmake_over_msys(tmp_path, monkey
     first = str(cmake_candidates()[0]).lower().replace("/", "\\")
     assert "site-packages\\cmake\\data\\bin" in first
     assert "devkitpro\\msys2\\usr\\bin" not in first
+
+
+def test_sync_generated_game_data_copies_missing_without_overwriting(tmp_path):
+    """Linked worktrees receive missing gitignored game data from the main checkout."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from setup_worktree import sync_generated_game_data  # noqa: PLC0415
+
+    main_root = tmp_path / "main"
+    worktree_root = tmp_path / "worktree"
+
+    (main_root / "resources/code").mkdir(parents=True)
+    (main_root / "resources/code/CODE_0.bin").write_bytes(b"code0")
+    (main_root / "resources/code/CODE_0_jumptable.json").write_text("{}")
+    (main_root / "assets/mac").mkdir(parents=True)
+    (main_root / "assets/mac/Operation Intercept.rsrc").write_bytes(b"rsrc")
+    (main_root / "disassembly").mkdir(parents=True)
+    (main_root / "disassembly/instructions.json").write_text("[]")
+    (main_root / "disassembly/unrelated.txt").write_text("skip")
+
+    (worktree_root / "resources/code").mkdir(parents=True)
+    (worktree_root / "resources/code/CODE_0.bin").write_bytes(b"existing")
+
+    copied = sync_generated_game_data(worktree_root, source_root=main_root, quiet=True)
+
+    assert "resources/code/CODE_0.bin" not in copied
+    assert (worktree_root / "resources/code/CODE_0.bin").read_bytes() == b"existing"
+    assert "resources/code/CODE_0_jumptable.json" in copied
+    assert "assets/mac/Operation Intercept.rsrc" in copied
+    assert "disassembly/instructions.json" in copied
+    assert not (worktree_root / "disassembly/unrelated.txt").exists()
